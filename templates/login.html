@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% set hide_nav = true %}
+{% block title %}{% if register %}Register{% else %}Login{% endif %} – FundWatch{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+
+    <div class="text-center mb-4">
+      <a href="{{ url_for('index') }}" class="text-decoration-none text-dark">
+        <span style="font-size:2.2rem">📈</span>
+        <h2 id="authTitle" class="mt-2 mb-0">{% if register %}Create Account{% else %}Welcome Back{% endif %}</h2>
+        <p class="text-muted small">FundWatch – Mutual Fund Tracker</p>
+      </a>
+    </div>
+
+    <!-- Flash messages -->
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}
+      <div class="alert alert-{{ cat }} py-2 small">{{ msg }}</div>
+    {% endfor %}
+
+    <!-- LOGIN FORM -->
+    <form method="POST" action="{{ url_for('login') }}" id="loginForm" {% if register %}style="display:none"{% endif %}>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" id="loginEmail" name="email" class="form-control" placeholder="you@email.com" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" id="loginPass" name="password" class="form-control" placeholder="Your password" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+      </button>
+      <p class="text-center mt-3 mb-0 small">
+        Don't have an account? <a href="#" id="showRegister" class="fw-semibold">Register here</a>
+      </p>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form method="POST" action="{{ url_for('register') }}" id="registerForm" {% if not register %}style="display:none"{% endif %}>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Full Name</label>
+        <input type="text" id="regName" name="name" class="form-control" placeholder="Aarav Sharma" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" id="regEmail" name="email" class="form-control" placeholder="you@email.com" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" id="regPass" name="password" class="form-control" placeholder="Min 6 characters" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Confirm Password</label>
+        <input type="password" id="regConf" name="confirm" class="form-control" placeholder="Repeat password" required>
+        <div class="invalid-feedback"></div>
+      </div>
+      <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+        <i class="bi bi-person-check me-1"></i> Create Account
+      </button>
+      <p class="text-center mt-3 mb-0 small">
+        Already have an account? <a href="#" id="showLogin" class="fw-semibold">Login here</a>
+      </p>
+    </form>
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('index') }}" class="text-muted small"><i class="bi bi-arrow-left"></i> Back to Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

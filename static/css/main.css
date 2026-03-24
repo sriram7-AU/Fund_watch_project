@@ -1,0 +1,123 @@
+/* ── FundWatch – main.css ──────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap');
+
+:root {
+  --brand:    #0d6efd;
+  --brand2:   #6610f2;
+  --accent:   #00c896;
+  --dark:     #0f1117;
+  --card-bg:  #ffffff;
+  --muted:    #6c757d;
+  --border:   #e9ecef;
+  --radius:   12px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f4f6fb;
+  color: #212529;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, .brand-font {
+  font-family: 'Syne', sans-serif;
+}
+
+/* ── Navbar ── */
+.navbar-brand span { color: var(--accent); }
+.navbar { box-shadow: 0 2px 12px rgba(0,0,0,.08); background: #fff !important; }
+
+/* ── Hero (landing) ── */
+.hero-section {
+  background: linear-gradient(135deg, #0f1117 0%, #1a237e 60%, #0d6efd 100%);
+  color: #fff;
+  padding: 90px 0 70px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-section h1 { font-size: 3rem; font-weight: 800; }
+.hero-section .lead { font-size: 1.15rem; opacity: .85; }
+
+/* ── Stat cards ── */
+.stat-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(0,0,0,.07);
+  padding: 24px 20px;
+  text-align: center;
+  transition: transform .2s;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-card .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; color: var(--brand); }
+.stat-card .stat-label { color: var(--muted); font-size: .85rem; }
+
+/* ── Fund cards ── */
+.fund-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 14px rgba(0,0,0,.06);
+  padding: 20px;
+  transition: box-shadow .2s, transform .2s;
+  border: 1.5px solid transparent;
+}
+.fund-card:hover {
+  box-shadow: 0 6px 24px rgba(13,110,253,.15);
+  border-color: var(--brand);
+  transform: translateY(-3px);
+}
+.badge-cat {
+  font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px;
+}
+.return-pill {
+  display: inline-block; padding: 2px 10px; border-radius: 20px;
+  font-size: .8rem; font-weight: 600;
+  background: #e6f9f3; color: #00875a;
+}
+
+/* ── Compare table ── */
+.compare-table th { background: #f0f4ff; font-weight: 600; }
+.compare-table td, .compare-table th { vertical-align: middle; padding: 12px 16px; }
+.compare-highlight { background: #fff7e6; }
+
+/* ── SIP calculator ── */
+.sip-result-card {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: #fff; border-radius: var(--radius); padding: 28px;
+}
+.sip-result-card .big-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; }
+
+/* ── Dashboard plan cards ── */
+.plan-card {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  padding: 18px 20px; border-left: 4px solid var(--brand);
+}
+
+/* ── Auth ── */
+.auth-wrapper {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0f1117, #1a237e);
+}
+.auth-card {
+  background: #fff; border-radius: 18px;
+  padding: 40px 36px; width: 100%; max-width: 430px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.25);
+}
+.auth-card h2 { font-family: 'Syne', sans-serif; font-weight: 800; }
+
+/* ── Misc ── */
+.section-title { font-weight: 800; font-size: 1.7rem; }
+.text-accent { color: var(--accent); }
+.bg-accent { background: var(--accent); }
+
+.filter-bar { background: #fff; border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+
+footer { background: #0f1117; color: #adb5bd; }
+footer a { color: #adb5bd; text-decoration: none; }

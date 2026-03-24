@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard – FundWatch{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <div>
+      <h2 class="section-title mb-0">👋 Hello, {{ session.user_name }}!</h2>
+      <p class="text-muted mb-0">Here's your investment overview.</p>
+    </div>
+    <a href="{{ url_for('sip') }}" class="btn btn-primary">
+      <i class="bi bi-plus-circle me-1"></i> New SIP Plan
+    </a>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-num">{{ plans | length }}</div>
+        <div class="stat-label">SIP Plans</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-num">
+          {% if plans %}
+            ₹{{ "{:,.0f}".format(plans | sum(attribute='monthly_sip')) }}
+          {% else %}₹0{% endif %}
+        </div>
+        <div class="stat-label">Total Monthly SIP</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-num">
+          {% if plans %}
+            ₹{{ "{:,.0f}".format(plans | sum(attribute='target_amount')) }}
+          {% else %}₹0{% endif %}
+        </div>
+        <div class="stat-label">Total Goal Amount</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <div class="stat-num">{{ top_funds[0]['1y'] }}%</div>
+        <div class="stat-label">Top 1Y Return</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- My SIP Plans -->
+    <div class="col-lg-7">
+      <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check text-primary me-1"></i> My SIP Plans</h5>
+      {% if plans %}
+        {% for p in plans %}
+        <div class="plan-card mb-3">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <h6 class="fw-bold mb-1">{{ p['goal_name'] }}</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-primary bg-opacity-10 text-primary">{{ p['fund_category'] }}</span>
+                <span class="badge bg-success bg-opacity-10 text-success">{{ p['expected_return'] }}% p.a.</span>
+                <span class="badge bg-secondary bg-opacity-10 text-secondary">{{ p['years'] }} years</span>
+              </div>
+            </div>
+            <form method="POST" action="{{ url_for('delete_plan', plan_id=p['id']) }}"
+                  onsubmit="return confirm('Delete this plan?')">
+              <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+          <div class="row mt-3 text-center g-2">
+            <div class="col-4">
+              <div class="small text-muted">Monthly SIP</div>
+              <div class="fw-bold text-primary">₹{{ "{:,.0f}".format(p['monthly_sip']) }}</div>
+            </div>
+            <div class="col-4">
+              <div class="small text-muted">Target</div>
+              <div class="fw-bold">₹{{ "{:,.0f}".format(p['target_amount']) }}</div>
+            </div>
+            <div class="col-4">
+              <div class="small text-muted">Duration</div>
+              <div class="fw-bold">{{ p['years'] }} yrs</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="text-center py-5 bg-white rounded-3 shadow-sm">
+          <div style="font-size:3rem">📋</div>
+          <p class="mt-2 text-muted">No SIP plans yet. Create your first one!</p>
+          <a href="{{ url_for('sip') }}" class="btn btn-primary mt-1">Start Planning</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Top Funds -->
+    <div class="col-lg-5">
+      <h5 class="fw-bold mb-3"><i class="bi bi-trophy text-warning me-1"></i> Top Performing Funds</h5>
+      {% for f in top_funds %}
+      <div class="fund-card mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold" style="font-size:.9rem">{{ f['name'] }}</div>
+            <span class="badge-cat badge bg-light text-dark border mt-1">{{ f['category'] }}</span>
+          </div>
+          <div class="text-end">
+            <div class="return-pill">▲ {{ f['1y'] }}%</div>
+            <div class="small text-muted mt-1">1Y Return</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <a href="{{ url_for('funds') }}" class="btn btn-outline-primary w-100 mt-1">
+        View All Funds <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Explore Funds – FundWatch{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="mb-4">
+    <h2 class="section-title mb-1"><i class="bi bi-collection text-primary me-2"></i>Explore Mutual Funds</h2>
+    <p class="text-muted">Browse and filter top Indian mutual funds. Data is simulated for educational use.</p>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar mb-4">
+    <form method="GET" action="{{ url_for('funds') }}" class="row g-3 align-items-end">
+      <div class="col-12 col-md-3">
+        <input type="text" id="fundSearch" class="form-control" placeholder="🔍 Search funds...">
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label small fw-semibold mb-1">Category</label>
+        <select name="category" class="form-select form-select-sm">
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if cat == sel_cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label class="form-label small fw-semibold mb-1">Risk</label>
+        <select name="risk" class="form-select form-select-sm">
+          {% for r in risks %}
+            <option value="{{ r }}" {% if r == sel_risk %}selected{% endif %}>{{ r }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold mb-1">Sort by</label>
+        <select name="sort" class="form-select form-select-sm">
+          <option value="1y"  {% if sort_by=='1y'  %}selected{% endif %}>1Y Return</option>
+          <option value="3y"  {% if sort_by=='3y'  %}selected{% endif %}>3Y Return</option>
+          <option value="5y"  {% if sort_by=='5y'  %}selected{% endif %}>5Y Return</option>
+          <option value="nav" {% if sort_by=='nav' %}selected{% endif %}>NAV</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-1">
+        <button type="submit" class="btn btn-primary btn-sm w-100">Filter</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Fund cards grid -->
+  {% if funds %}
+  <div class="row g-4">
+    {% for f in funds %}
+    <div class="col-12 col-md-6 col-lg-4 fund-card-wrap">
+      <div class="fund-card h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <span class="badge-cat badge bg-primary bg-opacity-10 text-primary">{{ f['category'] }}</span>
+          <span class="badge bg-{% if f['risk']=='High' %}danger{% elif f['risk']=='Low' %}success{% else %}warning text-dark{% endif %} bg-opacity-15 text-{% if f['risk']=='High' %}danger{% elif f['risk']=='Low' %}success{% else %}warning{% endif %} small">
+            {{ f['risk'] }} Risk
+          </span>
+        </div>
+        <h6 class="fw-bold mt-2 mb-1">{{ f['name'] }}</h6>
+        <p class="text-muted small mb-3">{{ f['fund_house'] }}</p>
+
+        <div class="row text-center g-2 mb-3">
+          <div class="col-4">
+            <div class="small text-muted">1Y</div>
+            <div class="return-pill">{{ f['1y'] }}%</div>
+          </div>
+          <div class="col-4">
+            <div class="small text-muted">3Y</div>
+            <div class="return-pill">{{ f['3y'] }}%</div>
+          </div>
+          <div class="col-4">
+            <div class="small text-muted">5Y</div>
+            <div class="return-pill">{{ f['5y'] }}%</div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between text-muted small border-top pt-2 mt-auto">
+          <span><i class="bi bi-currency-rupee"></i> NAV {{ f['nav'] }}</span>
+          <span>Min SIP ₹{{ f['min_sip'] }}</span>
+          <span>Exp {{ f['expense'] }}%</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <div style="font-size:3rem">🔍</div>
+    <p class="text-muted mt-2">No funds match your filters. Try resetting them.</p>
+    <a href="{{ url_for('funds') }}" class="btn btn-outline-primary mt-2">Reset Filters</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

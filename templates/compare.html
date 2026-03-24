@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Compare Funds – FundWatch{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <div class="mb-4">
+    <h2 class="section-title mb-1"><i class="bi bi-bar-chart-steps text-primary me-2"></i>Compare Funds</h2>
+    <p class="text-muted">Select up to <strong>3 funds</strong> below, then click Compare.</p>
+  </div>
+
+  <!-- Compare button -->
+  <div class="text-center mb-4">
+    <button id="compareBtn" class="btn btn-primary btn-lg px-5" disabled>
+      Select funds below
+    </button>
+  </div>
+
+  <!-- Result section -->
+  <div id="compareResultSection" style="display:none" class="mb-5">
+    <h5 class="fw-bold mb-3"><i class="bi bi-table me-1 text-primary"></i> Comparison Result</h5>
+    <div class="table-responsive bg-white rounded-3 shadow-sm p-3">
+      <div id="compareTable"></div>
+    </div>
+    <p class="text-muted small mt-2">
+      <span class="compare-highlight px-2 rounded">Highlighted</span> = Best value in that metric.
+    </p>
+  </div>
+
+  <!-- Fund checklist -->
+  <h5 class="fw-bold mb-3">All Funds</h5>
+  <div class="row g-3">
+    {% for f in funds %}
+    <div class="col-12 col-md-6 col-lg-4">
+      <label class="fund-card d-flex align-items-start gap-3 cursor-pointer" style="cursor:pointer">
+        <input type="checkbox" class="fund-check form-check-input mt-1 flex-shrink-0" value="{{ f['id'] }}">
+        <div>
+          <div class="fw-semibold">{{ f['name'] }}</div>
+          <div class="d-flex gap-2 mt-1 flex-wrap">
+            <span class="badge bg-primary bg-opacity-10 text-primary small">{{ f['category'] }}</span>
+            <span class="badge bg-light text-dark border small">{{ f['fund_house'] }}</span>
+          </div>
+          <div class="mt-2 d-flex gap-3 text-muted small">
+            <span>1Y: <strong class="text-success">{{ f['1y'] }}%</strong></span>
+            <span>3Y: <strong class="text-success">{{ f['3y'] }}%</strong></span>
+            <span>NAV: ₹{{ f['nav'] }}</span>
+          </div>
+        </div>
+      </label>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

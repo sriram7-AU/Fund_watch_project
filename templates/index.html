@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}FundWatch – Smart Mutual Fund Tracker{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero-section">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <p class="text-accent fw-semibold mb-2"><i class="bi bi-stars"></i> India's Smart Fund Tracker</p>
+        <h1 class="mb-3">Track. Compare.<br>Plan Your Wealth.</h1>
+        <p class="lead mb-4">
+          Explore top mutual funds, compare side-by-side, and build your personalised SIP plan — all in one place.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('funds') }}" class="btn btn-light btn-lg fw-semibold px-4">
+            <i class="bi bi-collection me-1"></i> Explore Funds
+          </a>
+          {% if not session.user_id %}
+          <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-person-plus me-1"></i> Get Started Free
+          </a>
+          {% else %}
+          <a href="{{ url_for('sip') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-calculator me-1"></i> SIP Planner
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block text-end">
+        <div style="font-size:9rem; opacity:.18;">📈</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Curated Funds</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Fund Categories</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">SIP</div>
+          <div class="stat-label">Goal Planner</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">Always</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Everything you need to invest smarter</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="fund-card h-100 text-center p-4">
+          <div style="font-size:2.8rem">🔍</div>
+          <h5 class="mt-3 fw-bold">Fund Explorer</h5>
+          <p class="text-muted">Browse 12 hand-picked Indian mutual funds across Large Cap, Mid Cap, Small Cap, ELSS, Debt and more.</p>
+          <a href="{{ url_for('funds') }}" class="btn btn-outline-primary btn-sm mt-2">Browse Funds</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fund-card h-100 text-center p-4">
+          <div style="font-size:2.8rem">⚖️</div>
+          <h5 class="mt-3 fw-bold">Side-by-Side Compare</h5>
+          <p class="text-muted">Select up to 3 funds and compare returns, risk, NAV, expense ratio, and AUM on a single table.</p>
+          <a href="{{ url_for('compare') }}" class="btn btn-outline-primary btn-sm mt-2">Compare Now</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fund-card h-100 text-center p-4">
+          <div style="font-size:2.8rem">📅</div>
+          <h5 class="mt-3 fw-bold">SIP Goal Planner</h5>
+          <p class="text-muted">Set your financial goal, timeline, and expected returns. Get your monthly SIP amount instantly.</p>
+          {% if session.user_id %}
+          <a href="{{ url_for('sip') }}" class="btn btn-outline-primary btn-sm mt-2">Plan My SIP</a>
+          {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-sm mt-2">Login to Plan</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+{% if not session.user_id %}
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="section-title mb-3">Ready to start your investment journey?</h2>
+    <p class="text-muted mb-4">Create a free account to save your SIP plans and track your goals.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5">
+      <i class="bi bi-person-plus"></i> Create Free Account
+    </a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
